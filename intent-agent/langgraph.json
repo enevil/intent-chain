@@ -1,0 +1,5 @@
+{
+  "graphs": {
+    "agent": "./src/intent_agent/graph.py:app"
+  }
+}
