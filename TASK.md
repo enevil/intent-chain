@@ -43,6 +43,7 @@ intent-agent/
 ├── .env.example
 ├── langgraph.json
 ├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
@@ -212,10 +213,24 @@ app = graph.compile()
 - No checkpointer needed — a brand-new state object per turn satisfies "state is reset between
   requests" for free; no thread/session bookkeeping required.
 - `exit` / `quit` to break.
+- Run via `uv run python -m intent_agent.cli`.
 
 ---
 
-## 7. Config & dependencies
+## 7. Config, dependencies & tooling
+
+- **Package/env management: `uv`**, not pip/venv. `uv` handles the virtualenv, lockfile,
+  and dependency resolution from `pyproject.toml`.
+
+  ```bash
+  uv init intent-agent        # scaffolds pyproject.toml
+  cd intent-agent
+  uv add langgraph langchain-openai pydantic python-dotenv
+  uv add --dev pytest pytest-mock
+  ```
+
+  This produces `pyproject.toml` (dependency declarations) + `uv.lock` (pinned, reproducible
+  resolution — commit both). No `requirements.txt`, no manual `venv`/`pip install` steps.
 
 - **LLM provider: OpenRouter**, not OpenAI directly. OpenRouter exposes an OpenAI-compatible API,
   so no separate LangChain integration package is needed — use `langchain-openai`'s `ChatOpenAI`
@@ -236,12 +251,16 @@ app = graph.compile()
   via OpenRouter) is a one-line change.
 
 - `config.py`: load `OPENROUTER_API_KEY` + model name from env.
-- `pyproject.toml` deps: `langgraph`, `langchain-openai`, `pydantic`, `python-dotenv`.
-  (`langchain-community` / Tavily dropped — no real search integration.)
 - `.env.example`:
   ```
   OPENROUTER_API_KEY=sk-or-...
   OPENROUTER_MODEL=openai/gpt-4o-mini
+  ```
+- **Running things with `uv`** (no manual venv activation needed):
+  ```bash
+  uv run python -m intent_agent.cli     # run the CLI
+  uv run pytest                         # run tests
+  uv run langgraph dev                  # optional: Studio/dev server
   ```
 - `langgraph.json`: `graphs` → `./src/intent_agent/graph.py:app`. Not required for a CLI-only
   run, but cheap to include and unlocks `langgraph dev` / Studio for visual debugging later.
@@ -277,7 +296,7 @@ app = graph.compile()
 
 ## 10. Implementation checklist
 
-- [ ] Scaffold project (`pyproject.toml`, `.env.example`, folder tree)
+- [ ] Scaffold project with `uv init` + `uv add` (generates `pyproject.toml`, `uv.lock`); add `.env.example`, folder tree
 - [ ] `state.py` — `AgentState`
 - [ ] `prompts/intent_prompt.py` + structured-output schema
 - [ ] `nodes/intent_recognition.py`
