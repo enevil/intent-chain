@@ -1,0 +1,86 @@
+[
+  {
+    "id": "search_only",
+    "description": "Pure search intent — user wants to look something up",
+    "input": {
+      "user_query": "Find the latest news about quantum computing"
+    },
+    "expected": {
+      "detected_intents": ["search"],
+      "step_log": [
+        {
+          "intent": "search",
+          "output": "[search stub] results for: Find the latest news about quantum computing"
+        }
+      ],
+      "final_answer_contains": ["quantum", "search"]
+    }
+  },
+  {
+    "id": "summarize_only",
+    "description": "Pure summarize intent — user provides text and wants a summary",
+    "input": {
+      "user_query": "Summarize this: The quick brown fox jumps over the lazy dog. This sentence is often used as a pangram in typography."
+    },
+    "expected": {
+      "detected_intents": ["summarize"],
+      "step_log": [
+        {
+          "intent": "summarize",
+          "output": "[summarize stub] summary of: Summarize this: The quick brown fox jumps over the lazy dog. This sentence is often used as a pangram in typography."
+        }
+      ],
+      "final_answer_contains": ["summary", "pangram"]
+    }
+  },
+  {
+    "id": "sentiment_only",
+    "description": "Pure sentiment intent — user wants emotional tone analysis",
+    "input": {
+      "user_query": "What is the sentiment of: I absolutely love this product, it changed my life!"
+    },
+    "expected": {
+      "detected_intents": ["sentiment"],
+      "step_log": [
+        {
+          "intent": "sentiment",
+          "output": "[sentiment stub] sentiment of: What is the sentiment of: I absolutely love this product, it changed my life!"
+        }
+      ],
+      "final_answer_contains": ["sentiment", "positive"]
+    }
+  },
+  {
+    "id": "search_then_summarize",
+    "description": "Multi-intent: search results then summarize them",
+    "input": {
+      "user_query": "Find articles about climate change and summarize the key points"
+    },
+    "expected": {
+      "detected_intents": ["search", "summarize"],
+      "step_log": [
+        {
+          "intent": "search",
+          "output": "[search stub] results for: Find articles about climate change and summarize the key points"
+        },
+        {
+          "intent": "summarize",
+          "output": "[summarize stub] summary of: [search stub] results for: Find articles about climate change and summarize the key points"
+        }
+      ],
+      "final_answer_contains": ["climate", "summary"]
+    }
+  },
+  {
+    "id": "fallback_none",
+    "description": "No recognizable intent — routed to fallback LLM handler",
+    "input": {
+      "user_query": "Hello, how are you?"
+    },
+    "expected": {
+      "detected_intents": ["none"],
+      "step_log_intents": ["none"],
+      "final_answer_is_intermediate": true
+    }
+  }
+]

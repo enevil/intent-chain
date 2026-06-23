@@ -1,7 +1,10 @@
-.PHONY: install test test-unit test-integration format lint type-check fix check ci
+.PHONY: install run test test-unit test-integration format lint type-check fix check ci
 
 install:
 	uv sync --group dev
+
+run:
+	PYTHONPATH=src uv run python -m intent_agent.cli
 
 test:
 	uv run pytest
