@@ -1,4 +1,5 @@
 from typing import Literal
+
 from pydantic import BaseModel
 
 Intent = Literal["search", "summarize", "sentiment", "none"]

@@ -1,6 +1,7 @@
 from unittest.mock import MagicMock
-from intent_agent.state import AgentState
+
 from intent_agent.prompts.intent_prompt import IntentList
+from intent_agent.state import AgentState
 
 
 def test_intent_recognition_returns_detected_intents(mocker):

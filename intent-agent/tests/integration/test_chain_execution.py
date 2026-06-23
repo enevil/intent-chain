@@ -1,9 +1,11 @@
 """
 Integration tests — full app.invoke() with LLMs mocked out.
 """
+
 from unittest.mock import MagicMock
-from intent_agent.state import AgentState
+
 from intent_agent.prompts.intent_prompt import IntentList
+from intent_agent.state import AgentState
 
 
 def _mock_structured_llm(intents: list):
@@ -32,9 +34,9 @@ def test_multi_intent_search_then_summarize(mocker):
 
     from intent_agent.graph import app
 
-    result = app.invoke(AgentState(
-        user_query="Find the latest news about nuclear power and summarize it."
-    ))
+    result = app.invoke(
+        AgentState(user_query="Find the latest news about nuclear power and summarize it.")
+    )
 
     assert result["detected_intents"] == ["search", "summarize"]
     assert len(result["step_log"]) == 2

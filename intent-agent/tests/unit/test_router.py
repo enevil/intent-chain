@@ -1,6 +1,7 @@
 import pytest
+
+from intent_agent.nodes.router import INTENT_TO_NODE, route_next
 from intent_agent.state import AgentState
-from intent_agent.nodes.router import route_next, INTENT_TO_NODE
 
 
 def make_state(intents: list, cursor: int) -> AgentState:

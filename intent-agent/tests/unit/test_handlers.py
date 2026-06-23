@@ -1,9 +1,9 @@
-from intent_agent.state import AgentState
 from intent_agent.nodes.handlers import (
     search_tool_handler,
-    summarize_handler,
     sentiment_handler,
+    summarize_handler,
 )
+from intent_agent.state import AgentState
 
 
 def base_state(**kwargs) -> AgentState:

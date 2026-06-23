@@ -7,7 +7,7 @@ def main() -> None:
     while True:
         try:
             text = input("You: ").strip()
-        except (EOFError, KeyboardInterrupt):
+        except EOFError, KeyboardInterrupt:
             print("\nBye.")
             break
 
