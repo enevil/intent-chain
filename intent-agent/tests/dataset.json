@@ -82,5 +82,101 @@
       "step_log_intents": ["none"],
       "final_answer_is_intermediate": true
     }
+  },
+  {
+    "id": "search_then_sentiment",
+    "description": "Multi-intent: search reviews then analyze their sentiment",
+    "input": {
+      "user_query": "Find reviews of the latest iPhone and analyze their sentiment"
+    },
+    "expected": {
+      "detected_intents": ["search", "sentiment"],
+      "step_log": [
+        {
+          "intent": "search",
+          "output": "[search stub] results for: Find reviews of the latest iPhone and analyze their sentiment"
+        },
+        {
+          "intent": "sentiment",
+          "output": "[sentiment stub] sentiment of: [search stub] results for: Find reviews of the latest iPhone and analyze their sentiment"
+        }
+      ],
+      "final_answer_contains": ["iPhone", "sentiment"]
+    }
+  },
+  {
+    "id": "summarize_then_sentiment",
+    "description": "Multi-intent: summarize a passage then determine its emotional tone",
+    "input": {
+      "user_query": "Summarize and tell me the tone of: Climate change threatens biodiversity as rising temperatures force species to migrate or face extinction."
+    },
+    "expected": {
+      "detected_intents": ["summarize", "sentiment"],
+      "step_log": [
+        {
+          "intent": "summarize",
+          "output": "[summarize stub] summary of: Summarize and tell me the tone of: Climate change threatens biodiversity as rising temperatures force species to migrate or face extinction."
+        },
+        {
+          "intent": "sentiment",
+          "output": "[sentiment stub] sentiment of: [summarize stub] summary of: Summarize and tell me the tone of: Climate change threatens biodiversity as rising temperatures force species to migrate or face extinction."
+        }
+      ],
+      "final_answer_contains": ["climate", "sentiment"]
+    }
+  },
+  {
+    "id": "search_summarize_sentiment",
+    "description": "Triple intent: search articles, summarize findings, then analyze overall sentiment",
+    "input": {
+      "user_query": "Search for articles about electric vehicles, summarize the findings, and analyze the overall sentiment"
+    },
+    "expected": {
+      "detected_intents": ["search", "summarize", "sentiment"],
+      "step_log": [
+        {
+          "intent": "search",
+          "output": "[search stub] results for: Search for articles about electric vehicles, summarize the findings, and analyze the overall sentiment"
+        },
+        {
+          "intent": "summarize",
+          "output": "[summarize stub] summary of: [search stub] results for: Search for articles about electric vehicles, summarize the findings, and analyze the overall sentiment"
+        },
+        {
+          "intent": "sentiment",
+          "output": "[sentiment stub] sentiment of: [summarize stub] summary of: [search stub] results for: Search for articles about electric vehicles, summarize the findings, and analyze the overall sentiment"
+        }
+      ],
+      "final_answer_contains": ["electric", "summary", "sentiment"]
+    }
+  },
+  {
+    "id": "fallback_joke",
+    "description": "No recognizable intent — casual conversational input",
+    "input": {
+      "user_query": "Tell me a joke"
+    },
+    "expected": {
+      "detected_intents": ["none"],
+      "step_log_intents": ["none"],
+      "final_answer_is_intermediate": true
+    }
+  },
+  {
+    "id": "summarize_only_ml",
+    "description": "Pure summarize intent — technical passage about machine learning",
+    "input": {
+      "user_query": "Summarize: Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed. It focuses on developing computer programs that can access data and use it to learn for themselves."
+    },
+    "expected": {
+      "detected_intents": ["summarize"],
+      "step_log": [
+        {
+          "intent": "summarize",
+          "output": "[summarize stub] summary of: Summarize: Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed. It focuses on developing computer programs that can access data and use it to learn for themselves."
+        }
+      ],
+      "final_answer_contains": ["summary", "machine learning"]
+    }
   }
 ]

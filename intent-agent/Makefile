@@ -1,4 +1,4 @@
-.PHONY: install run test test-unit test-integration format lint type-check fix check ci
+.PHONY: install run test test-unit test-integration eval format lint type-check fix check ci
 
 install:
 	uv sync --group dev
@@ -14,6 +14,9 @@ test-unit:
 
 test-integration:
 	uv run pytest tests/integration
+
+eval:
+	uv run python tests/eval_metrics.py
 
 format:
 	uv run ruff format src tests
